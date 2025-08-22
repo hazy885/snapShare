@@ -1,0 +1,169 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  --background-dark: #0a0a0a;
+  --text-primary: #ffffff;
+  --text-secondary: rgba(255, 255, 255, 0.6);
+  --text-muted: rgba(255, 255, 255, 0.4);
+  --glass-bg: rgba(20, 20, 30, 0.8);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --glass-highlight: rgba(255, 255, 255, 0.2);
+  --spacing-xs: 8px;
+  --spacing-sm: 16px;
+  --spacing-md: 24px;
+  --spacing-lg: 32px;
+  --spacing-xl: 48px;
+  --radius-sm: 12px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+  --shadow-sm: 0 8px 32px rgba(102, 126, 234, 0.3);
+  --shadow-md: 0 16px 48px rgba(102, 126, 234, 0.4);
+  --shadow-lg: 0 32px 64px rgba(0, 0, 0, 0.4);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--background-dark);
+  color: var(--text-primary);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  overflow-x: hidden;
+  position: relative;
+}
+
+.background-animation {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  overflow: hidden;
+
+  .mesh-gradient {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+      radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.3) 0%, transparent 50%),
+      radial-gradient(circle at 80% 20%, rgba(255, 119, 198, 0.3) 0%, transparent 50%),
+      radial-gradient(circle at 40% 40%, rgba(120, 219, 255, 0.3) 0%, transparent 50%),
+      linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #16213e 100%);
+    animation: meshMove 20s ease-in-out infinite;
+  }
+
+  .particles {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+
+    .particle {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.6);
+      border-radius: 50%;
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+      animation: particleFloat 15s infinite linear;
+
+      &:nth-child(1) { top: 20%; left: 20%; animation-delay: 0s; animation-duration: 20s; }
+      &:nth-child(2) { top: 60%; left: 80%; animation-delay: 2s; animation-duration: 18s; }
+      &:nth-child(3) { top: 40%; left: 60%; animation-delay: 4s; animation-duration: 22s; }
+      &:nth-child(4) { top: 80%; left: 30%; animation-delay: 6s; animation-duration: 16s; }
+      &:nth-child(5) { top: 10%; left: 70%; animation-delay: 8s; animation-duration: 24s; }
+      &:nth-child(6) { top: 70%; left: 10%; animation-delay: 10s; animation-duration: 14s; }
+      &:nth-child(7) { top: 30%; left: 40%; animation-delay: 12s; animation-duration: 26s; }
+      &:nth-child(8) { top: 90%; left: 90%; animation-delay: 14s; animation-duration: 12s; }
+    }
+  }
+
+  .grid-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+      linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    background-size: 50px 50px;
+    animation: gridMove 30s linear infinite;
+  }
+}
+
+.errorlist {
+  list-style: none;
+  color: #ff6b6b;
+  font-size: 13px;
+  margin-top: var(--spacing-xs);
+
+  .error-item {
+    margin-bottom: 6px;
+    padding: var(--spacing-xs) 12px;
+    background: rgba(255, 107, 107, 0.1);
+    border-radius: var(--spacing-xs);
+    border-left: 3px solid #ff6b6b;
+  }
+}
+
+@keyframes meshMove {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+@keyframes particleFloat {
+  0% { transform: translateY(0px) opacity(0); }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { transform: translateY(-100vh) opacity(0); }
+}
+
+@keyframes gridMove {
+  0% { transform: translate(0, 0); }
+  100% { transform: translate(50px, 50px); }
+}
+
+@keyframes cardGlow {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 0.8; }
+}
+
+@keyframes layerFloat1 {
+  0%, 100% { transform: translateY(0px) scale(1); }
+  50% { transform: translateY(-8px) scale(0.95); }
+}
+
+@keyframes layerFloat2 {
+  0%, 100% { transform: translateY(0px) scale(1); }
+  50% { transform: translateY(6px) scale(1.05); }
+}
+
+@keyframes layerFloat3 {
+  0%, 100% { transform: translateY(0px) scale(1); }
+  50% { transform: translateY(-4px) scale(0.9); }
+}
+
+@media (max-width: 600px) {
+  .background-animation .particles .particle {
+    display: none;
+  }
+}
+
+@media (max-width: 400px) {
+  body {
+    padding: 12px;
+  }
+}

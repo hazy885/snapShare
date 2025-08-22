@@ -1,0 +1,92 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block page_css %}
+<link rel="stylesheet" href="{% static 'css/home.css' %}?v=20250821">
+{% endblock page_css %}
+
+{% block content %}
+<div class="background-animation">
+    <div class="mesh-gradient"></div>
+    <div class="particles">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+    <div class="grid-overlay"></div>
+</div>
+
+<div class="container">
+    <div class="home-card glass-card">
+        <div class="card-glow"></div>
+        
+        <!-- User Info & Logout -->
+        <div class="user-header">
+            <div class="user-info">
+                <span class="welcome-text">Welcome back, <strong>{{ user.username }}</strong></span>
+            </div>
+            <a href="{% url 'base:logout' %}" class="btn btn--logout">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="logout-icon">
+                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>
+                </svg>
+                Sign Out
+            </a>
+        </div>
+
+        <!-- Brand Section -->
+        <div class="brand-section">
+            <h1 class="brand-title">SnapShare</h1>
+            <p class="brand-tagline">Share your moments with the world</p>
+        </div>
+        
+        <!-- Actions -->
+        <div class="actions">
+            <a href="{% url 'base:create_post' %}" class="btn btn--primary">Share a Snap</a>
+            <a href="#" class="btn btn--secondary">Explore</a>
+        </div>
+
+        <!-- Posts Section -->
+        {% if posts %}
+        <div class="posts-section">
+            <h2 class="posts-title">Recent Snaps</h2>
+            {% for post in posts %}
+            <div class="post-card">
+                <div class="post-header">
+                    <div class="post-user-info">
+                        <h4 class="post-author">@{{ post.user.username }}</h4>
+                        <small class="post-date">{{ post.created_at|date:"M d, Y" }}</small>
+                    </div>
+                    {% if post.user == user %}
+                    <div class="post-actions">
+                        <a href="{% url 'base:delete_post' post.id %}" class="btn btn--delete">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="delete-icon">
+                                <path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M10 11v6M14 11v6"/>
+                            </svg>
+                        </a>
+                    </div>
+                    {% endif %}
+                </div>
+                <div class="post-image">
+                    <img src="{{ post.image.url }}" alt="Post by {{ post.user.username }}" class="post-photo">
+                </div>
+                {% if post.caption %}
+                <div class="post-caption">
+                    <p class="caption-text">{{ post.caption }}</p>
+                </div>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="no-posts">
+            <p>No posts yet. Be the first to share a snap!</p>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock content %}

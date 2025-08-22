@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block page_css %}
+<link rel="stylesheet" href="{% static 'css/home.css' %}?v=20250821">
+{% endblock page_css %}
+
+{% block content %}
+<div class="background-animation">
+    <div class="mesh-gradient"></div>
+    <div class="particles">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+    <div class="grid-overlay"></div>
+</div>
+
+<div class="container">
+    <div class="home-card glass-card">
+        <div class="card-glow"></div>
+        
+        <div class="delete-confirmation">
+            <h2 class="delete-title">Delete Post</h2>
+            <p class="delete-message">Are you sure you want to delete this post? This action cannot be undone.</p>
+            
+            <div class="post-preview">
+                <div class="post-card">
+                    <div class="post-header">
+                        <div class="post-user-info">
+                            <h4 class="post-author">@{{ post.user.username }}</h4>
+                            <small class="post-date">{{ post.created_at|date:"M d, Y" }}</small>
+                        </div>
+                    </div>
+                    <div class="post-image">
+                        <img src="{{ post.image.url }}" alt="Post by {{ post.user.username }}" class="post-photo">
+                    </div>
+                    {% if post.caption %}
+                    <div class="post-caption">
+                        <p class="caption-text">{{ post.caption }}</p>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+            
+            <div class="delete-actions">
+                <form method="post" class="delete-form">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn--danger">Yes, Delete</button>
+                    <a href="{% url 'base:home' %}" class="btn btn--secondary">Cancel</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock content %}

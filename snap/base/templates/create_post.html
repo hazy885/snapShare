@@ -1,0 +1,137 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block page_css %}
+<link rel="stylesheet" href="{% static 'css/create_post.css' %}">
+{% endblock page_css %}
+
+{% block content %}
+<div class="container">
+    <div class="create-post-card">
+        <div class="card-header">
+            <h1 class="card-title">Share a Snap</h1>
+            <p class="card-subtitle">Upload an image and share your moment</p>
+        </div>
+
+        <form method="post" enctype="multipart/form-data" class="post-form">
+            {% csrf_token %}
+            
+            <!-- Image Upload Section -->
+            <div class="image-upload-section">
+                <div class="image-preview" id="imagePreview">
+                    <div class="upload-placeholder" id="uploadPlaceholder">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="upload-icon">
+                            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                            <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                            <polyline points="21,15 16,10 5,21"></polyline>
+                        </svg>
+                        <p class="upload-text">Click to select an image</p>
+                        <small class="upload-hint">Supports JPG, PNG, GIF up to 10MB</small>
+                    </div>
+                    <img id="selectedImage" style="display: none;" alt="Selected image">
+                </div>
+                
+                {{ form.image }}
+                
+                {% if form.image.errors %}
+                    <div class="error-messages">
+                        {% for error in form.image.errors %}
+                            <p class="error">{{ error }}</p>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            </div>
+
+            <!-- Caption Section -->
+            <div class="caption-section">
+                <label for="{{ form.caption.id_for_label }}" class="caption-label">Caption</label>
+                {{ form.caption }}
+                
+                {% if form.caption.errors %}
+                    <div class="error-messages">
+                        {% for error in form.caption.errors %}
+                            <p class="error">{{ error }}</p>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            </div>
+
+            <!-- Form Actions -->
+            <div class="form-actions">
+                <a href="{% url 'base:home' %}" class="btn btn--secondary">Cancel</a>
+                <button type="submit" class="btn btn--primary" id="submitBtn" disabled>Share Snap</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+// Image preview functionality
+const imageInput = document.getElementById('{{ form.image.id_for_label }}');
+const imagePreview = document.getElementById('imagePreview');
+const uploadPlaceholder = document.getElementById('uploadPlaceholder');
+const selectedImage = document.getElementById('selectedImage');
+const submitBtn = document.getElementById('submitBtn');
+
+// Make the preview area clickable
+imagePreview.addEventListener('click', () => {
+    imageInput.click();
+});
+
+// Handle file selection
+imageInput.addEventListener('change', function(e) {
+    const file = e.target.files[0];
+    
+    if (file) {
+        // Validate file type
+        if (!file.type.startsWith('image/')) {
+            alert('Please select an image file.');
+            return;
+        }
+        
+        // Validate file size (10MB)
+        if (file.size > 10 * 1024 * 1024) {
+            alert('File size must be less than 10MB.');
+            return;
+        }
+        
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            selectedImage.src = e.target.result;
+            selectedImage.style.display = 'block';
+            uploadPlaceholder.style.display = 'none';
+            imagePreview.classList.add('has-image');
+            submitBtn.disabled = false;
+        };
+        reader.readAsDataURL(file);
+    } else {
+        // No file selected, show placeholder
+        selectedImage.style.display = 'none';
+        uploadPlaceholder.style.display = 'flex';
+        imagePreview.classList.remove('has-image');
+        submitBtn.disabled = true;
+    }
+});
+
+// Drag and drop functionality
+imagePreview.addEventListener('dragover', (e) => {
+    e.preventDefault();
+    imagePreview.classList.add('drag-over');
+});
+
+imagePreview.addEventListener('dragleave', () => {
+    imagePreview.classList.remove('drag-over');
+});
+
+imagePreview.addEventListener('drop', (e) => {
+    e.preventDefault();
+    imagePreview.classList.remove('drag-over');
+    
+    const files = e.dataTransfer.files;
+    if (files.length > 0) {
+        imageInput.files = files;
+        imageInput.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+});
+</script>
+{% endblock content %}

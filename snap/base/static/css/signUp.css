@@ -1,0 +1,29 @@
+/* 
+   SIGNUP PAGE SPECIFIC STYLES
+   Uses components from components.css
+   
+   Most styling is now handled by components:
+   - .auth-container for container styling  
+   - .glass-card for card styling
+   - .brand-section for branding
+   - .form-section for forms
+   - .primary-btn for buttons
+   - .background-animation for animations
+*/
+
+/* 
+   SIGNUP CONTAINER - uses same styling as login
+*/
+.login-container {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 480px;
+}
+
+/* 
+   PAGE SPECIFIC OVERRIDES
+*/
+.brand-section .brand-tagline {
+  margin-bottom: 0; /* Override default margin for signup page */
+}

@@ -1,0 +1,313 @@
+/* 
+   HOME PAGE SPECIFIC STYLES
+   Uses components from components.css
+   
+   Reusable components used:
+   - .background-animation for background effects
+   - .glass-card for card styling (home-card uses same styles)
+   - .btn variants for buttons
+   - .container for layout
+*/
+
+/* 
+   HOME SPECIFIC CONTAINERS
+*/
+.home-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  position: relative;
+  border-radius: var(--radius-xl);
+  padding: var(--spacing-xl);
+  overflow: hidden;
+  box-shadow: var(--shadow-lg), inset 0 1px 0 var(--glass-highlight);
+}
+
+/* 
+   USER HEADER
+*/
+.user-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--spacing-xl);
+  padding-bottom: var(--spacing-lg);
+  border-bottom: 1px solid var(--glass-border);
+  gap: var(--spacing-xl);
+}
+
+.user-info {
+  text-align: left;
+}
+
+.welcome-text {
+  color: var(--text-secondary);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+}
+
+.welcome-text strong {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+/* 
+   BRAND SECTION OVERRIDE
+*/
+.brand-section {
+  text-align: center;
+  margin-bottom: var(--spacing-xl);
+}
+
+.brand-title {
+  font-size: 42px;
+  font-weight: 700;
+  background: var(--primary-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 12px;
+  letter-spacing: -1px;
+}
+
+.brand-tagline {
+  color: var(--text-secondary);
+  font-size: 16px;
+  font-weight: 400;
+  letter-spacing: 0.5px;
+  margin-bottom: var(--spacing-xl);
+}
+
+/* 
+   ACTIONS SECTION
+*/
+.actions {
+  display: flex;
+  gap: var(--spacing-md);
+  justify-content: center;
+  margin-bottom: var(--spacing-xl);
+}
+
+.btn {
+  flex: 1;
+}
+
+/* 
+   POSTS SECTION
+*/
+.posts-section {
+  margin-top: var(--spacing-xl);
+}
+
+.posts-section .posts-title {
+  text-align: center;
+  margin-bottom: var(--spacing-xl);
+  font-size: 28px;
+  font-weight: 700;
+  background: var(--primary-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.post-card {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  margin-bottom: var(--spacing-lg);
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+}
+
+.post-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 48px rgba(0, 0, 0, 0.15);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.post-header {
+  padding: var(--spacing-lg);
+  border-bottom: 1px solid var(--glass-border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.post-header .post-author {
+  margin: 0;
+  color: var(--text-primary);
+  font-weight: 600;
+  font-size: 16px;
+}
+
+.post-header .post-date {
+  color: var(--text-secondary);
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.post-user-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.post-actions {
+  display: flex;
+  gap: var(--spacing-xs);
+  align-items: center;
+}
+
+.post-image .post-photo {
+  width: 100%;
+  height: auto;
+  max-height: 500px;
+  object-fit: cover;
+  display: block;
+}
+
+.post-caption {
+  padding: var(--spacing-lg);
+}
+
+.post-caption .caption-text {
+  margin: 0;
+  color: var(--text-primary);
+  line-height: 1.5;
+  font-size: 16px;
+  font-weight: 400;
+}
+
+/* 
+   DELETE CONFIRMATION STYLES
+*/
+.delete-confirmation {
+  text-align: center;
+  padding: var(--spacing-xl);
+}
+
+.delete-confirmation .delete-title {
+  font-size: 28px;
+  font-weight: 700;
+  background: var(--primary-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: var(--spacing-md);
+}
+
+.delete-confirmation .delete-message {
+  color: var(--text-secondary);
+  font-size: 16px;
+  margin-bottom: var(--spacing-xl);
+  line-height: 1.6;
+}
+
+.post-preview {
+  margin: var(--spacing-xl) 0;
+  border: 2px solid rgba(255, 107, 107, 0.3);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: rgba(255, 107, 107, 0.05);
+}
+
+.delete-actions {
+  margin-top: var(--spacing-xl);
+}
+
+.delete-actions .delete-form {
+  display: flex;
+  gap: var(--spacing-md);
+  justify-content: center;
+  align-items: center;
+}
+
+.no-posts {
+  text-align: center;
+  padding: var(--spacing-xl);
+  color: var(--text-secondary);
+  font-size: 16px;
+  font-weight: 400;
+}
+
+/* 
+   RESPONSIVE DESIGN
+*/
+@media (max-width: 768px) {
+  .container {
+    padding: 1rem;
+  }
+  
+  .home-card {
+    padding: var(--spacing-lg) var(--spacing-md);
+    border-radius: var(--radius-lg);
+  }
+  
+  .brand-title {
+    font-size: 32px;
+  }
+  
+  .user-header {
+    flex-direction: column;
+    gap: var(--spacing-md);
+    text-align: center;
+  }
+  
+  .user-info {
+    text-align: center;
+  }
+  
+  .actions {
+    flex-direction: column;
+    gap: var(--spacing-md);
+  }
+  
+  .btn {
+    width: 100%;
+  }
+  
+  .btn--logout {
+    width: auto;
+  }
+  
+  .posts-section .posts-title {
+    font-size: 24px;
+  }
+  
+  .post-header {
+    padding: var(--spacing-md);
+  }
+  
+  .post-user-info {
+    gap: 2px;
+  }
+  
+  .delete-actions .delete-form {
+    flex-direction: column;
+    gap: var(--spacing-md);
+  }
+  
+  .post-caption {
+    padding: var(--spacing-md);
+  }
+}
+
+@media (max-width: 480px) {
+  .home-card {
+    padding: var(--spacing-md) 20px;
+  }
+  
+  .brand-title {
+    font-size: 28px;
+  }
+  
+  .btn {
+    padding: 18px var(--spacing-md);
+    font-size: 14px;
+  }
+}

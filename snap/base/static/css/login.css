@@ -1,0 +1,18 @@
+
+
+/* 
+   LOGIN CONTAINER - uses .auth-container component
+*/
+.login-container {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 480px;
+}
+
+/* 
+   PAGE SPECIFIC OVERRIDES
+*/
+.brand-section .brand-tagline {
+  margin-bottom: 0; 
+}
